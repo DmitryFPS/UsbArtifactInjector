@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>UsbArtifactInjector</AssemblyName>
+    <RootNamespace>UsbArtifactInjector</RootNamespace>
+    <Version>1.1.0</Version>
+    <Description>Эмуляция следов USB/Type-C для реального тестирования forensic-инструментов в Windows 10/11</Description>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\USBVendors.txt" Condition="Exists('Assets\USBVendors.txt')" />
+  </ItemGroup>
+
+  <Target Name="CopyUsbVendors" BeforeTargets="BeforeBuild" Condition="!Exists('Assets\USBVendors.txt')">
+    <Copy SourceFiles="C:\funy\USBVendors.txt" DestinationFiles="Assets\USBVendors.txt" SkipUnchangedFiles="true" Condition="Exists('C:\funy\USBVendors.txt')" />
+  </Target>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="UsbArtifactInjector.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.1" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
